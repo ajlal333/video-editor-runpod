@@ -14,7 +14,9 @@ from flask import Flask, render_template, request, jsonify, send_file, send_from
 from werkzeug.utils import secure_filename
 import boto3
 from botocore.exceptions import ClientError
+from dotenv import load_dotenv
 
+load_dotenv()
 # Configure logging
 logging.basicConfig(
     level=logging.INFO,
@@ -60,10 +62,10 @@ app.config['UPLOAD_FOLDER'] = 'uploads'
 app.config['OUTPUT_FOLDER'] = 'outputs'
 
 # S3 Configuration
-S3_BUCKET_NAME = 's3videocrafter'
-S3_REGION = 'us-east-1'
-AWS_ACCESS_KEY_ID = 'AKIA3ETPXFJGJVSFMZPX'
-AWS_SECRET_ACCESS_KEY = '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'
+S3_BUCKET_NAME = os.getenv("S3_BUCKET_NAME")
+S3_REGION = os.getenv("S3_REGION")
+AWS_ACCESS_KEY_ID = os.getenv("AWS_ACCESS_KEY_ID")
+AWS_SECRET_ACCESS_KEY = os.getenv("AWS_SECRET_ACCESS_KEY")
 
 # Create necessary folders
 os.makedirs(app.config['UPLOAD_FOLDER'], exist_ok=True)
